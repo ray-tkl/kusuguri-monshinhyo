@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問診票ジェネレーター</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="top">
+            <p>問診票ジェネレーター</p>
+        </header>
+
+        <section>
+            <h2>基本情報</h2>
+            <div class="field">
+                <label class="name">氏名</label>
+                <input type="text" id="f-name" placeholder="れー">
+            </div>
+            <div class="field">
+                <label class="name">性別</label>
+                <input type="text" id="f-gender" placeholder="男">
+            </div>
+            <div class="field">
+                <label class="name">年齢</label>
+                <input type="text" id="f-age" placeholder="20代">
+            </div>
+            <div class="field">
+                <label class="name">ぐり:ぐら</label>
+                <input type="text" id="f-ratio" placeholder="3:7">
+            </div>
+        </section>
+
+        <p class="note">されても良いものにはチェックを、特に自らされたいものには丸をつけてください<br>されたくないものは空白のままにしてください</p>
+
+        <div id="questions"></div>
+
+        <button class="gen" id="gen">画像を生成</button>
+
+        <div id="output"></div>
+        <a class="dl" id="save" hidden download>画像を保存</a>
+
+        <div class="creator-wrap">
+            <p class="creator-lead">＼フォローお願いします！／</p>
+            <a class="creator-card" href="https://x.com/ray_tkl" target="_blank" rel="noopener">
+                <span class="creator-line">
+                    <img class="creator-avatar" src="icon_ray_tkl.jpg" alt="れー" width="48" height="48">
+                    <span class="creator-text">
+                        <span class="creator-main"><span class="creator-role">制作</span><span class="creator-colon">：</span><span class="creator-name">れー</span></span><span class="follow-me">(@ray_tkl)</span>
+                    </span>
+                </span>
+            </a>
+            <a class="creator-card" href="https://x.com/ryousaku71" target="_blank" rel="noopener">
+                <span class="creator-line">
+                    <img class="creator-avatar" src="icon_ryousaku71.jpg" alt="涼介" width="48" height="48">
+                    <span class="creator-text">
+                        <span class="creator-main"><span class="creator-role">原案</span><span class="creator-colon">：</span><span class="creator-name">涼介</span></span><span class="follow-me">(@ryousaku71)</span>
+                    </span>
+                </span>
+            </a>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>©れー All Rights Reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,320 @@
+:root {
+    --border: #333333;
+    --bg: #fff;
+    --accent: #777;
+    --checked-bg: #eeeeee;
+    /* 生成画像のチェック・丸の色。app.js が読み取る */
+    --check-color: #000099;
+    --circle-color: #ee0000;
+    --c: #3d8bf2;
+    --ink: #1f1d1b;
+    --muted: #706a64;
+    --line: #ebe8e4;
+    --soft: #f7f6f4;
+    /* 基本情報の列幅。全行で共有するため、ラベルの位置が常に揃う */
+    --label-w: 70px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Zen Kaku Gothic New", "Yu Gothic", "Meiryo", sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+.wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 32px 16px 16px;
+}
+
+.top {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.top p {
+    margin: 0 auto;
+    color: var(--muted);
+    max-width: 640px;
+    font-weight: 400;
+    font-size: 17px;
+}
+
+section {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 16px 0;
+}
+
+section h2 {
+    font-weight: 500;
+    font-size: 1.05rem;
+    margin: 0 0 10px;
+    border-left: 4px solid #000;
+    padding-left: 8px;
+}
+
+.note {
+    text-align: center;
+    color: #555;
+    font-size: .85rem;
+}
+
+.field {
+    display: grid;
+    grid-template-columns: var(--label-w) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.field label.name {
+    font-weight: 500;
+    font-size: .95rem;
+    white-space: nowrap;
+}
+
+.field input[type="text"] {
+    font-family: inherit;
+    font-weight: 400;
+    font-size: .95rem;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--ink);
+}
+
+.field input[type="text"]::placeholder {
+    color: #bbb;
+}
+
+.field input[type="text"]:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+/* 列幅は app.js がラベル実測で inline 指定する */
+.grid {
+    display: grid;
+    gap: 8px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 10px;
+    background: #fff;
+    cursor: pointer;
+    user-select: none;
+    font-size: .95rem;
+    transition: background .1s, border-color .1s;
+}
+
+.btn:hover {
+    border-color: var(--accent);
+}
+
+.btn.on {
+    background: var(--checked-bg);
+    border-color: var(--accent);
+}
+
+.btn .box {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--accent);
+    flex: none;
+    margin-left: 8px;
+}
+
+.gen,
+.dl {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 420px;
+    min-height: 70px;
+    margin: 20px auto;
+    padding: 12px 20px;
+    border: 1.5px solid #000;
+    border-radius: 999px;
+    background: #000;
+    color: #fff;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s, transform .08s;
+}
+
+.gen:hover,
+.dl:hover {
+    background: #222;
+}
+
+.gen:active,
+.dl:active {
+    transform: translateY(2px);
+}
+
+#output {
+    margin-top: 20px;
+    text-align: center;
+}
+
+#output canvas {
+    max-width: 100%;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+}
+
+/* .dl の display:flex が hidden 属性の display:none を上書きするため */
+.dl[hidden] {
+    display: none;
+}
+
+.creator-wrap {
+    width: 100%;
+    max-width: 420px;
+    margin: 30px auto 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.creator-lead {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.creator-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 420px;
+    margin: 0;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--soft);
+    border: 1.5px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color .15s, background-color .15s, transform .08s;
+}
+
+.creator-card + .creator-card {
+    margin-top: 20px;
+}
+
+.creator-card:hover {
+    background: #fff;
+    border-color: var(--c);
+}
+
+.creator-card:active {
+    transform: translateY(2px);
+}
+
+.creator-line {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 281px;
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+.creator-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+}
+
+.creator-text {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 4px;
+    flex-wrap: wrap;
+    min-width: 0;
+    letter-spacing: .04em;
+}
+
+.creator-main {
+    display: inline-flex;
+    align-items: baseline;
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--ink);
+    line-height: 1.2;
+}
+
+.creator-role {
+    display: inline-block;
+    width: 2em;
+    flex: none;
+    letter-spacing: 0;
+    text-align: left;
+}
+
+.creator-colon {
+    letter-spacing: 0;
+}
+
+.follow-me {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.2;
+}
+
+.site-footer {
+    text-align: center;
+    margin: 40px 0 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.site-footer p {
+    margin: 0;
+}
