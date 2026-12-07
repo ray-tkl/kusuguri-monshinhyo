@@ -193,6 +193,7 @@ async function generate() {
         totalH += rows * cellH + qBottomGap;
     });
     totalH += M;
+    totalH += 56; // 下部クレジット
 
     const canvas = document.createElement("canvas");
     canvas.width = W * scale;
@@ -232,12 +233,8 @@ async function generate() {
     if (dimsR) {
         ctx.drawImage(iconRight, titleCenterX + titleWidth / 2 + iconGap, titleY - dimsR.h / 2, dimsR.w, dimsR.h);
     }
-    // タイトル帯右下、2本目の区切り線の上に小さく透かし文字
-    ctx.font = "15px 'Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif";
-    ctx.fillStyle = "#000";
-    ctx.textAlign = "right";
+    // 以降の本文はベースライン bottom 前提（+6 などのオフセット）で組んである
     ctx.textBaseline = "bottom";
-    ctx.fillText("@ray_tkl @ryousaku71", M + innerW, M + titleH - 4);
 
     ctx.beginPath();
     ctx.moveTo(M, M + titleH);
@@ -337,6 +334,13 @@ async function generate() {
 
         y = gridTop + gridH + qBottomGap;
     });
+
+    // 下部のクレジット
+    ctx.font = "400 17px 'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif";
+    ctx.fillStyle = "#8a8580";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("製作：れー(@ray_tkl)", W / 2, totalH - 30);
 
     // ---- 表示 & ダウンロード ----
     const out = document.getElementById("output");
